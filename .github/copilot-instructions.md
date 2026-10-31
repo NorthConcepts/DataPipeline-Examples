@@ -125,6 +125,8 @@ at the package root. Don't copy that; new examples go under
   class comment restating the class name. Copying a block from an older sibling
   (the Google `authorize()` method, say) copies its legacy Javadoc too — strip it;
   older files are not the contract.
+- **Access modifiers:** every field and method declares `public`, `protected` or
+  `private`, never package-private (no modifier), helpers and constants included.
 - **No copyright headers.** The core `DataPipeline` repo's copies of these examples
   carry the proprietary NorthConcepts header; this public Apache-2.0 repo does not
   (2 legacy files do — leave them, don't add more, never paste the proprietary

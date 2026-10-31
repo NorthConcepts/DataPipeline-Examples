@@ -20,6 +20,13 @@ This file is intentionally thin. The authoritative rules live in:
   matches your task and copy a skeleton instead of synthesizing or reading dozens
   of existing examples.
 
+Claude Code loads `copilot-instructions.md` together with this file through the
+import below, and GitHub Copilot reads it directly, so a rule written there once
+reaches both. Put shared rules there; keep this file for the quick maps and for
+guidance that only applies to Claude.
+
+@.github/copilot-instructions.md
+
 ## North star: cheap AI assistance
 
 An agent should be able to add, update, or review an example by reading ~2 small
@@ -79,6 +86,15 @@ working directory**. See `copilot-instructions.md` → "Tech stack and build".
   CMS record; a code-only fix to a published example is invisible on the site until
   something is re-published in the CMS (the website caches raw files).
 - Branch/commit/PR start with the Jira ticket (`DP-1234 …`); one example set per PR.
+
+## Pull request reviews
+
+When a session reviews a pull request, rename it `PR #<number> review (<PR title>)`
+as soon as the PR's title is known, for example
+`PR #1166 review (DP-6102-Design and implement row filtering)`; the title already
+starts with the Jira ticket. In the Claude desktop app, use the `set_session_title`
+session tool; the title is what the sidebar shows, so this is how review sessions
+are told apart.
 
 ## Related repositories
 
