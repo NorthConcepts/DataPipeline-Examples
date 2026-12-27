@@ -24,11 +24,24 @@ repositories {
 
 sourceCompatibility = JavaVersion.VERSION_21
 targetCompatibility = JavaVersion.VERSION_21
-version = '11.0.0'
+version = '11.1.0-SNAPSHOT'
 
 configurations.all {
     resolutionStrategy.capabilitiesResolution.withCapability('org.lz4:lz4-java') {
         selectHighestVersion() // integrations-parquet (org.lz4) vs integrations-kafka (at.yawk.lz4 fork)
+    }
+}
+
+configurations.all {
+    // hadoop-aws brings an all-in-one AWS SDK jar that is older than the SDK modules used by filesystems-amazons3;
+    // the modules it needs are added in the dependencies below
+    exclude group: 'software.amazon.awssdk', module: 'bundle'
+}
+
+// Include the XML and JSON files that are next to the examples that load them
+processResources {
+    from('src/main/java') {
+        include '**/*.xml', '**/*.json'
     }
 }
 
@@ -114,6 +127,16 @@ dependencies {
     //implementation 'com.hadoop.gplcompression:hadoop-lzo:0.4.20'
     implementation 'com.github.rdblue:brotli-codec:0.1.1'
 
+
+    runtimeOnly 'software.amazon.awssdk:s3-transfer-manager:2.55.9' // for the Parquet and ORC on Amazon S3 examples
+    runtimeOnly 'software.amazon.awssdk:sts:2.55.9'
+
+    runtimeOnly 'org.postgresql:postgresql:42.7.15' // JDBC drivers for the database examples
+    runtimeOnly 'com.oracle.database.jdbc:ojdbc11:23.26.4.0.0'
+    runtimeOnly 'net.sourceforge.jtds:jtds:1.3.1'
+
+    runtimeOnly 'org.apache.activemq:activemq-client:6.4.1' // for the JMS examples
+    runtimeOnly 'org.apache.logging.log4j:log4j-slf4j2-impl:2.26.1' // SLF4J 2 binding for library logs
 
     implementation 'junit:junit:4.13.2'
     

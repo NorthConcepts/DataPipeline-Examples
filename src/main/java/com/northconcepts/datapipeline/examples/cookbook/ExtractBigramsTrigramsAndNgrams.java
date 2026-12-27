@@ -33,7 +33,6 @@ public class ExtractBigramsTrigramsAndNgrams {
             "https://rss.cbc.ca/lineup/arts.xml",
             "https://rss.cbc.ca/lineup/technology.xml",
             "https://rss.cbc.ca/lineup/offbeat.xml",
-            "https://www.cbc.ca/cmlink/rss-cbcaboriginal",
             
             "https://globalnews.ca/feed/",
             "https://globalnews.ca/canada/feed/",
@@ -46,17 +45,6 @@ public class ExtractBigramsTrigramsAndNgrams {
             "https://globalnews.ca/tech/feed/",
             "https://globalnews.ca/sports/feed/",
             
-            "https://www.ctvnews.ca/rss/ctvnews-ca-top-stories-public-rss-1.822009",
-            "https://www.ctvnews.ca/rss/ctvnews-ca-canada-public-rss-1.822284",
-            "https://www.ctvnews.ca/rss/ctvnews-ca-world-public-rss-1.822289",
-            "https://www.ctvnews.ca/rss/ctvnews-ca-entertainment-public-rss-1.822292",
-            "https://www.ctvnews.ca/rss/ctvnews-ca-politics-public-rss-1.822302",
-            "https://www.ctvnews.ca/rss/lifestyle/ctv-news-lifestyle-1.3407722",
-            "https://www.ctvnews.ca/rss/business/ctv-news-business-headlines-1.867648",
-            "https://www.ctvnews.ca/rss/ctvnews-ca-sci-tech-public-rss-1.822295",
-            "https://www.ctvnews.ca/rss/sports/ctv-news-sports-1.3407726",
-            "https://www.ctvnews.ca/rss/ctvnews-ca-health-public-rss-1.822299",
-            "https://www.ctvnews.ca/rss/autos/ctv-news-autos-1.867636",
             };
 
     public static void main(String[] args) throws Throwable {

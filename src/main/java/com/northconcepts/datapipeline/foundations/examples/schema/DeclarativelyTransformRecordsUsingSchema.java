@@ -21,7 +21,7 @@ public class DeclarativelyTransformRecordsUsingSchema {
             .fromXml(new FileInputStream("example/data/input/datamapping/account-schema-definition.xml"));
         EntityDef sourceAccountEntity = schema.getEntity("SourceAccountEntity");
 
-        DataReader reader = new CSVReader(new File("example/data/input/credit-balance-02b.csv"))
+        DataReader reader = new CSVReader(new File("example/data/input/credit-balance-02-100000.csv"))
             .setFieldNamesInFirstRow(true);
 
         reader = new TransformingReader(reader)

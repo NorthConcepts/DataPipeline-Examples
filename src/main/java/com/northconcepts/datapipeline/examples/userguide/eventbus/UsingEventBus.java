@@ -268,6 +268,8 @@ public class UsingEventBus {
         DataWriter writer = new EventBusWriter(bus, "purchases");
         new Job(reader, writer).runAsync().waitUntilFinished();
 
+        Thread.sleep(1000L); // allow the bus time to deliver the events and exceptions
+
         bus.shutdown();      
   }
 

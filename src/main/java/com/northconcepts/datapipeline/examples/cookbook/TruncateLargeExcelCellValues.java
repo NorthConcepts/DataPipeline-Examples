@@ -21,7 +21,7 @@ import com.northconcepts.datapipeline.job.Job;
 
 public class TruncateLargeExcelCellValues {
 
-    private static final String INPUT_FILE_PATH = "data/input/csv_with_large_cell_value.csv";
+    private static final String INPUT_FILE_PATH = "example/data/input/csv_with_large_cell_value.csv";
     private static final String OUTPUT_EXCEL_FILE_PATH = "data/output/truncate-large-excel-cell-values.xlsx";
     
     public static void main(String[] args) throws Throwable {

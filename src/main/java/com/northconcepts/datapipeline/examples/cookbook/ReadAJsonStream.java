@@ -1,8 +1,8 @@
 package com.northconcepts.datapipeline.examples.cookbook;
 
 import java.io.BufferedReader;
+import java.io.FileInputStream;
 import java.io.InputStreamReader;
-import java.net.URL;
 
 import com.northconcepts.datapipeline.core.DataReader;
 import com.northconcepts.datapipeline.core.DataWriter;
@@ -14,9 +14,9 @@ import com.northconcepts.datapipeline.transform.TransformingReader;
 
 public class ReadAJsonStream {
 
-/*   Consumes the following JSON (line breaks added for clarity).  Yes, it starts with a new line an two slashes.    
+/*   Consumes the following JSON from example/data/input/finance.json
 
-// [
+[
    {
       "id":"358464",
       "t":"MSFT",
@@ -77,16 +77,8 @@ public class ReadAJsonStream {
 */
     
     public static void main(String[] args) throws Throwable {
-    	String url = "http://www.google.com/finance/info?client=ig&q=msft,orcl,adbe";
-
-    	BufferedReader input = new BufferedReader(new InputStreamReader(new URL(url).openStream(), "UTF-8"));
+    	BufferedReader input = new BufferedReader(new InputStreamReader(new FileInputStream("example/data/input/finance.json"), "UTF-8"));
     	
-    	// remove preceding slashes from stream
-    	input.readLine();
-    	input.read();
-    	input.read();
-    	
-
     	DataReader reader = new JsonReader(input)
     	    .addField("symbol", "//array/object/t")
     	    .addField("exchange", "//array/object/e")

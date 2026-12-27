@@ -2,9 +2,8 @@ package com.northconcepts.datapipeline.examples.cookbook.advanced;
 
 import java.io.File;
 import java.sql.Connection;
-import java.sql.Driver;
-import java.sql.SQLException;
-import java.util.Properties;
+import java.sql.DriverManager;
+import java.sql.Statement;
 
 import com.northconcepts.datapipeline.core.DataReader;
 import com.northconcepts.datapipeline.core.DataWriter;
@@ -38,13 +37,22 @@ public class WriteACsvFileToDatabaseWithTransformation {
         Job.run(reader, writer);
     }
     
-    private static Connection getJdbcConnection() throws InstantiationException, IllegalAccessException, ClassNotFoundException, SQLException {
-        Driver driver = (Driver) Class.forName("sun.jdbc.odbc.JdbcOdbcDriver").newInstance();
-        Properties properties = new Properties();
-        properties.put("user", "scott");
-        properties.put("password", "tiger");
-        Connection connection = driver.connect("jdbc:odbc:dp-cookbook", properties);
+    private static Connection getJdbcConnection() throws Throwable {
+        Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:dp-cookbook", "sa", "");
+        createTable(connection);
         return connection;
+    }
+
+    private static void createTable(Connection connection) throws Throwable {
+        try (Statement statement = connection.createStatement()) {
+            statement.execute("CREATE TABLE dp_credit_balance ("
+                + "Account INTEGER, "
+                + "LastName VARCHAR(256), "
+                + "FirstName VARCHAR(256), "
+                + "AccountCreated VARCHAR(16), "
+                + "Rating CHAR(1), "
+                + "AvailableCredit DOUBLE)");
+        }
     }
 
 }

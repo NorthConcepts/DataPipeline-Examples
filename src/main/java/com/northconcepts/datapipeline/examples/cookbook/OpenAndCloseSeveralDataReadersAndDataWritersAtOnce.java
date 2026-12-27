@@ -2,8 +2,8 @@ package com.northconcepts.datapipeline.examples.cookbook;
 
 import java.io.File;
 import java.sql.Connection;
-import java.sql.Driver;
-import java.util.Properties;
+import java.sql.DriverManager;
+import java.sql.Statement;
 
 import com.northconcepts.datapipeline.core.DataEndpointGroup;
 import com.northconcepts.datapipeline.core.DataReader;
@@ -16,11 +16,8 @@ public class OpenAndCloseSeveralDataReadersAndDataWritersAtOnce {
     
     public static void main(String[] args) throws Throwable {
         // connect to the database
-        Driver driver = (Driver) Class.forName("sun.jdbc.odbc.JdbcOdbcDriver").newInstance();
-        Properties properties = new Properties();
-        properties.put("user", "scott");
-        properties.put("password", "tiger");
-        Connection connection = driver.connect("jdbc:odbc:dp-cookbook", properties);
+        Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:dp-cookbook", "sa", "");
+        createTable(connection);
 
         DataReader reader = new CSVReader(new File("example/data/input/credit-balance-01.csv"))
             .setFieldNamesInFirstRow(true);
@@ -41,6 +38,19 @@ public class OpenAndCloseSeveralDataReadersAndDataWritersAtOnce {
             }
         } finally {
             group.close();
+        }
+    }
+
+    private static void createTable(Connection connection) throws Throwable {
+        try (Statement statement = connection.createStatement()) {
+            statement.execute("CREATE TABLE dp_credit_balance ("
+                + "Account INTEGER, "
+                + "LastName VARCHAR(256), "
+                + "FirstName VARCHAR(256), "
+                + "Balance DOUBLE, "
+                + "CreditLimit DOUBLE, "
+                + "AccountCreated VARCHAR(16), "
+                + "Rating CHAR(1))");
         }
     }
 
