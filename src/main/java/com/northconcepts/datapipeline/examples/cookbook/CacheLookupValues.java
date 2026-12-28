@@ -2,8 +2,8 @@ package com.northconcepts.datapipeline.examples.cookbook;
 
 import java.io.File;
 import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.Statement;
+import java.sql.Driver;
+import java.util.Properties;
 
 import com.northconcepts.datapipeline.core.DataReader;
 import com.northconcepts.datapipeline.core.FieldList;
@@ -20,8 +20,11 @@ public class CacheLookupValues {
     
     public static void main(String[] args) throws Throwable {
         // connect to the database
-        Connection connection = DriverManager.getConnection("jdbc:hsqldb:mem:dp-cookbook", "sa", "");
-        createTable(connection);
+        Driver driver = (Driver) Class.forName("sun.jdbc.odbc.JdbcOdbcDriver").newInstance();
+        Properties properties = new Properties();
+        properties.put("user", "scott");
+        properties.put("password", "tiger");
+        Connection connection = driver.connect("jdbc:odbc:dp-cookbook", properties);
 
         DataReader reader = new CSVReader(new File("example/data/input/credit-balance-01.csv"))
             .setFieldNamesInFirstRow(true);
@@ -33,7 +36,7 @@ public class CacheLookupValues {
          *    [dp_rating].[rating_description]
          */ 
         Lookup lookup = new JdbcLookup(connection, 
-                "SELECT rating_description FROM dp_rating WHERE rating_code=?");
+                "SELECT rating_decription FROM dp_rating WHERE rating_code=?");
         
         // cache JdbcLookup        
         lookup = new CachedLookup(lookup);   
@@ -45,16 +48,5 @@ public class CacheLookupValues {
         
         connection.close();
     }
-
-    private static void createTable(Connection connection) throws Throwable {
-        try (Statement statement = connection.createStatement()) {
-            statement.execute("CREATE TABLE dp_rating ("
-                + "rating_code CHAR(1), "
-                + "rating_description VARCHAR(256))");
-            statement.execute("INSERT INTO dp_rating VALUES ('A', 'Excellent')");
-            statement.execute("INSERT INTO dp_rating VALUES ('B', 'Good')");
-            statement.execute("INSERT INTO dp_rating VALUES ('C', 'Fair')");
-        }
-    }
-
+    
 }
