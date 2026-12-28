@@ -20,6 +20,7 @@ public class ExecuteAnActionInADecisionTree {
 
     public static void main(String[] args) {
         Functions.add("action2", "com.northconcepts.datapipeline.foundations.examples.decisiontree.ExecuteAnActionInADecisionTree.action2");
+        Functions.addWhitelistPrefix("com.northconcepts.datapipeline.foundations.examples.decisiontree.ExecuteAnActionInADecisionTree.action1"); // allow action1 to be called by its full name
 
         DefaultExpressionContext input = new DefaultExpressionContext();
         input.setValue("Age", 49);

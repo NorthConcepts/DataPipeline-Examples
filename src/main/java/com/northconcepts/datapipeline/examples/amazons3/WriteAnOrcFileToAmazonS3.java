@@ -26,7 +26,8 @@ public class WriteAnOrcFileToAmazonS3 {
         DataReader reader = new CSVReader(new File("example/data/input/credit-balance.csv"))
                     .setFieldNamesInFirstRow(true);
 
-        OrcDataWriter writer = new OrcDataWriter(path);
+        OrcDataWriter writer = new OrcDataWriter(path)
+                    .setConfig(configuration);
 
         Job.run(reader, writer);
     }

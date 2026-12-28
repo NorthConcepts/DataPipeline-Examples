@@ -18,7 +18,7 @@ import com.northconcepts.datapipeline.job.Job;
 public class UpsertRecordsToPostgreSql {
     public static void main(String[] args) throws Throwable {
         final String DATABASE_DRIVER = "org.postgresql.Driver";
-        final String DATABASE_URL = "jdbc:postgresql://localhost:5432";
+        final String DATABASE_URL = "jdbc:postgresql://localhost:5432/test?stringtype=unspecified";
         final String DATABASE_USERNAME = "test";
         final String DATABASE_PASSWORD = "test";
         final String DATABASE_TABLE = "CreditBalance";

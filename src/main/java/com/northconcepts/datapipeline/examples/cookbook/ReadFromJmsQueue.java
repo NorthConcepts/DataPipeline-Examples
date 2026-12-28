@@ -40,6 +40,7 @@ public class ReadFromJmsQueue {
     10:[jms_type]:UNDEFINED=[null]
     11:[jms_expiration]:LONG=[0]:Long
     12:[jms_priority]:INT=[4]:Integer
+    13:[jms_property_JMSXDeliveryCount]:INT=[1]:Integer
 }
 
 -----------------------------------------------
